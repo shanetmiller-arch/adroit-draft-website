@@ -7,6 +7,8 @@
   <meta name="keywords" content="white papers, government software, technical documentation, RMFM, PMRIS, ADROIT, methodology, security, compliance">
   <meta name="author" content="ADROIT">
   <meta name="robots" content="index, follow">
+  <title>White Papers & Technical Documentation — ADROIT</title>
+  <meta name="theme-color" content="#141a17">
   
   <!-- Canonical URL -->
   <link rel="canonical" href="https://adroitcsc.com/white-papers">
@@ -37,7 +39,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Styles -->
   <link rel="stylesheet" href="styles.css">
@@ -67,23 +69,24 @@
   </script>
 </head>
 <body>
+  <a href="#white-papers" class="skip-link">Skip to main content</a>
   <header class="header">
     <nav class="container">
       <div class="nav">
         <div class="logo">
           <a href="./" aria-label="ADROIT Home">
-            <img src="assets/images/0_ADROIT__Icon.png" alt="ADROIT logo" width="40" height="40" loading="lazy">
+            <img src="assets/images/0_ADROIT__Icon.png" alt="ADROIT logo" width="40" height="40">
           </a>
           <span class="logo-text">ADROIT</span>
         </div>
         <ul class="nav-links" id="nav-links">
-          <li><a href="./" aria-label="Home">Home</a></li>
-          <li><a href="#about" aria-label="About">About</a></li>
-          <li><a href="#proof" aria-label="Proof">Proof</a></li>
-          <li><a href="#workflow" aria-label="Product Workflow">Product Workflow</a></li>
-          <li><a href="#portfolio" aria-label="Products">Products</a></li>
-          <li><a href="#white-papers" aria-label="White Papers">White Papers</a></li>
-          <li><a href="#contact" aria-label="Contact">Contact</a></li>
+          <li><a href="./#home" class="nav-link" data-phase="all" aria-label="Home">Home</a></li>
+          <li><a href="./#about" class="nav-link" data-phase="all" aria-label="About">About</a></li>
+          <li><a href="./#proof" class="nav-link" data-phase="1" aria-label="Proof">Proof</a></li>
+          <li><a href="./#portfolio" class="nav-link" data-phase="1" aria-label="Products">Products</a></li>
+          <li><a href="./#engagement-pathways" class="nav-link" data-phase="1" aria-label="Engagement Pathways">Pathways</a></li>
+          <li><a href="#white-papers" class="nav-link active" data-phase="2" aria-current="page" aria-label="White Papers">Papers</a></li>
+          <li><a href="./#contact" class="nav-link" data-phase="all" aria-label="Contact">Contact</a></li>
         </ul>
         <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -114,8 +117,8 @@
         <div class="white-papers-grid" id="white-papers-grid" aria-label="White papers collection">
           <!-- White paper stubs rendered dynamically via WhitePaperManager -->
           <!-- See white-papers-data.js for structured data -->
-          <article class="white-paper-card white-paper-card--featured" data-category="product" data-phase="Phase 1">
-            <a href="#" class="white-paper-link" aria-label="Read PMRIS white paper">
+          <article id="pmris-paper" class="white-paper-card" data-category="product" data-phase="Phase 1">
+            <a href="pmris.html" class="white-paper-link" aria-label="Read PMRIS white paper">
               <div class="white-paper-content">
                 <span class="paper-category-badge">Product</span>
                 <h2 class="white-paper-title">PMRIS: Program Monitoring Reporting System</h2>
@@ -135,8 +138,8 @@
             </a>
           </article>
 
-          <article class="white-paper-card" data-category="methodology" data-phase="Phase 2">
-            <a href="#" class="white-paper-link" aria-label="Read Operational Proof Framework white paper">
+          <article id="operational-proof-paper" class="white-paper-card white-paper-card--featured" data-category="methodology" data-phase="Phase 2">
+            <a href="#operational-proof-paper" class="white-paper-link" aria-label="Read Operational Proof Framework white paper">
               <div class="white-paper-content">
                 <span class="paper-category-badge">Methodology</span>
                 <h2 class="white-paper-title">Operational Proof Framework</h2>
@@ -156,8 +159,8 @@
             </a>
           </article>
 
-          <article class="white-paper-card white-paper-card--featured" data-category="product" data-phase="Phase 1">
-            <a href="#" class="white-paper-link" aria-label="Read RMFM white paper">
+          <article id="rmfm-paper" class="white-paper-card white-paper-card--featured" data-category="product" data-phase="Phase 1">
+            <a href="rmfm.html" class="white-paper-link" aria-label="Read RMFM white paper">
               <div class="white-paper-content">
                 <span class="paper-category-badge">Product</span>
                 <h2 class="white-paper-title">RMFM: Risk Management Framework</h2>
@@ -177,8 +180,8 @@
             </a>
           </article>
 
-          <article class="white-paper-card white-paper-card--featured" data-category="security" data-phase="Phase 2">
-            <a href="#" class="white-paper-link" aria-label="Read Security-by-Design white paper">
+          <article id="security-design-paper" class="white-paper-card white-paper-card--featured" data-category="security" data-phase="Phase 2">
+            <a href="#security-design-paper" class="white-paper-link" aria-label="Read Security-by-Design white paper">
               <div class="white-paper-content">
                 <span class="paper-category-badge">Security</span>
                 <h2 class="white-paper-title">Security-by-Design Implementation</h2>
@@ -198,8 +201,8 @@
             </a>
           </article>
 
-          <article class="white-paper-card" data-category="operational" data-phase="Phase 2">
-            <a href="#" class="white-paper-link" aria-label="Read Government Program Integration Patterns white paper">
+          <article id="integration-patterns-paper" class="white-paper-card" data-category="operational" data-phase="Phase 2">
+            <a href="#integration-patterns-paper" class="white-paper-link" aria-label="Read Government Program Integration Patterns white paper">
               <div class="white-paper-content">
                 <span class="paper-category-badge">Operational</span>
                 <h2 class="white-paper-title">Government Program Integration Patterns</h2>
@@ -219,8 +222,8 @@
             </a>
           </article>
 
-          <article class="white-paper-card white-paper-card--featured" data-category="methodology" data-phase="Phase 2">
-            <a href="#" class="white-paper-link" aria-label="Read Lifecycle Documentation white paper">
+          <article id="lifecycle-paper" class="white-paper-card white-paper-card--featured" data-category="methodology" data-phase="Phase 2">
+            <a href="#lifecycle-paper" class="white-paper-link" aria-label="Read Lifecycle Documentation white paper">
               <div class="white-paper-content">
                 <span class="paper-category-badge">Methodology</span>
                 <h2 class="white-paper-title">Consulting-to-Products Lifecycle</h2>

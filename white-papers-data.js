@@ -13,7 +13,7 @@ const whitePaperStubs = [
     date: '2026-05-06',
     tags: ['monitoring', 'reporting', 'governance'],
     readTime: 15,
-    downloadUrl: '#',
+    downloadUrl: 'pmris.html',
     isFeatured: false
   },
   {
@@ -27,7 +27,7 @@ const whitePaperStubs = [
     date: '2026-05-06',
     tags: ['methodology', 'validation', 'outcomes'],
     readTime: 12,
-    downloadUrl: '#',
+    downloadUrl: 'white-papers.html#operational-proof-paper',
     isFeatured: true
   },
   {
@@ -41,7 +41,7 @@ const whitePaperStubs = [
     date: '2026-05-06',
     tags: ['risk', 'compliance', 'audit', 'flagship'],
     readTime: 20,
-    downloadUrl: '#',
+    downloadUrl: 'rmfm.html',
     isFeatured: true
   },
   {
@@ -55,7 +55,7 @@ const whitePaperStubs = [
     date: '2026-05-06',
     tags: ['security', 'compliance', 'threat-modeling', 'devops'],
     readTime: 18,
-    downloadUrl: '#',
+    downloadUrl: 'white-papers.html#security-design-paper',
     isFeatured: true
   },
   {
@@ -69,7 +69,7 @@ const whitePaperStubs = [
     date: '2026-05-06',
     tags: ['integration', 'deployment', 'operations', 'governance'],
     readTime: 14,
-    downloadUrl: '#',
+    downloadUrl: 'white-papers.html#integration-patterns-paper',
     isFeatured: false
   },
   {
@@ -83,7 +83,7 @@ const whitePaperStubs = [
     date: '2026-05-06',
     tags: ['lifecycle', 'productization', 'consulting', 'transformation'],
     readTime: 16,
-    downloadUrl: '#',
+    downloadUrl: 'white-papers.html#lifecycle-paper',
     isFeatured: true
   }
 ];
@@ -150,19 +150,50 @@ function validateWhitePaper(paper) {
   return true;
 }
 
+function escapeHtml(value) {
+  if (value == null) return '';
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function safePaperUrl(url) {
+  const value = String(url || '');
+  if (/^(https?:\/\/[^\s]+|white-papers\.html#[-a-zA-Z0-9]+|(pmris|rmfm)\.html)$/.test(value)) {
+    return value;
+  }
+  return '#';
+}
+
+function resolvePaperContainer(target) {
+  if (!target || typeof document === 'undefined') return null;
+  if (typeof target === 'string') {
+    try {
+      return document.querySelector(target);
+    } catch (error) {
+      return null;
+    }
+  }
+  if (typeof target === 'object' && target.nodeType === 1) return target;
+  return null;
+}
+
 // Sanitize white paper data before rendering - removes potentially dangerous characters
 function sanitizeWhitePaperData(paper) {
   if (!validateWhitePaper(paper)) {
     return null;
   }
-  
+
   // Clone paper to avoid mutating original data (immutability)
   return {
     ...paper,
-    // Escape HTML in text fields to prevent XSS
-    title: paper.title?.replace(/[&<>"'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    description: paper.description?.replace(/[&<>"'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    tags: paper.tags.map(t => t.replace(/[&<>"'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char))
+    title: paper.title == null ? undefined : escapeHtml(paper.title),
+    description: paper.description == null ? undefined : escapeHtml(paper.description),
+    tags: paper.tags.map((tag) => escapeHtml(tag))
   };
 }
 
@@ -190,55 +221,61 @@ const WhitePaperManager = {
     return whitePaperStubs.filter(p => p.category === category);
   },
 
-  // Secure rendering with validation and sanitization
+  // Secure rendering with validation and sanitization.
+  // Accepts a selector or an element. Cards are written into the container
+  // itself so an existing .white-papers-grid is not nested a second time.
   renderWhitePapers(containerSelector) {
-    const container = document.querySelector(containerSelector);
+    const container = resolvePaperContainer(containerSelector);
     if (!container) return;
 
     const papers = this.getWhitePapers();
-    let html = '<div class="white-papers-grid">';
-
-    // Security: Validate papers array is not empty or tampered
     if (!Array.isArray(papers) || papers.length === 0) {
       console.warn('WhitePaperManager: No valid white papers to render');
-      html += '<p class="no-white-papers">No white papers available</p>';
+      container.innerHTML = '<p class="no-white-papers">No white papers available</p>';
+      return;
     }
 
     // Render papers sorted by phase (Phase 1 first, then Phase 2)
     const phase1Papers = papers.filter(p => p.phase === 'Phase 1');
     const phase2Papers = papers.filter(p => p.phase === 'Phase 2');
     const allPapers = [...phase1Papers, ...phase2Papers];
+    let html = '';
 
     allPapers.forEach(paper => {
       const sanitized = sanitizeWhitePaperData(paper);
       if (!sanitized) return;
 
-      html += `
-        <article class="white-paper-card ${sanitized.isFeatured ? 'white-paper-card--featured' : ''}" data-category="${sanitized.category}" data-phase="${sanitized.phase}">
-          <a href="${sanitized.downloadUrl}" class="white-paper-link" aria-label="Read ${sanitized.title}">
-            <div class="white-paper-content">
-              <span class="paper-category-badge">${sanitized.category}</span>
-              <h2 class="white-paper-title">${sanitized.title}</h2>
-              <p class="white-paper-description">${sanitized.description}</p>
-              <div class="paper-meta">
-                <span class="paper-phase">${sanitized.phase}</span>
-                <span class="paper-status">${sanitized.status}</span>
-                <span class="paper-author">${sanitized.author}</span>
-              </div>
-              <div class="paper-tags">
-                ${sanitized.tags.map(tag => `<span class="paper-tag">${tag}</span>`).join('')}
-              </div>
-              <span class="paper-read-time">${sanitized.readTime} min read</span>
-            </div>
-          </a>
-        </article>
-      `;
+      const featured = sanitized.isFeatured ? ' white-paper-card--featured' : '';
+      const tags = sanitized.tags.map(tag => '<span class="paper-tag">' + tag + '</span>').join('');
+      html +=
+        '<article id="' + sanitized.id + '" class="white-paper-card' + featured + '" data-category="' + escapeHtml(sanitized.category) + '" data-phase="' + escapeHtml(sanitized.phase) + '">' +
+          '<a href="' + safePaperUrl(sanitized.downloadUrl) + '" class="white-paper-link" aria-label="Read ' + sanitized.title + '">' +
+            '<div class="white-paper-content">' +
+              '<span class="paper-category-badge">' + escapeHtml(sanitized.category) + '</span>' +
+              '<h2 class="white-paper-title">' + sanitized.title + '</h2>' +
+              '<p class="white-paper-description">' + sanitized.description + '</p>' +
+              '<div class="paper-meta">' +
+                '<span class="paper-phase">' + escapeHtml(sanitized.phase) + '</span>' +
+                '<span class="paper-status">' + escapeHtml(sanitized.status) + '</span>' +
+                '<span class="paper-author">' + escapeHtml(sanitized.author) + '</span>' +
+              '</div>' +
+              '<div class="paper-tags">' + tags + '</div>' +
+              '<span class="paper-read-time">' + escapeHtml(sanitized.readTime) + ' min read</span>' +
+            '</div>' +
+          '</a>' +
+        '</article>';
     });
 
-    html += '</div>';
     container.innerHTML = html;
   }
 };
+
+if (typeof window !== 'undefined') {
+  window.whitePaperStubs = whitePaperStubs;
+  window.WhitePaperManager = WhitePaperManager;
+  window.validateWhitePaper = validateWhitePaper;
+  window.sanitizeWhitePaperData = sanitizeWhitePaperData;
+}
 
 // Export for module usage
 if (typeof module !== 'undefined' && module.exports) {

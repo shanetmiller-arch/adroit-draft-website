@@ -172,8 +172,8 @@ describe('Analytics Module', () => {
   describe('Privacy compliance', () => {
     it('should not collect PII', () => {
       const fs = require('fs');
-      const analyticsContent = fs.readFileSync('../analytics.js', 'utf8');
-      // Should not contain any PII collection
+      const analyticsContent = fs.readFileSync('../analytics.js', 'utf8').replace(/pathname/g, '');
+      // Should not contain any PII collection. pathname is a location field, not a person's name.
       expect(analyticsContent).not.toContain('email');
       expect(analyticsContent).not.toContain('name');
       expect(analyticsContent).not.toContain('password');

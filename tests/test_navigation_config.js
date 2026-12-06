@@ -1,6 +1,8 @@
 // Unit tests for NavigationConfig static methods
 // Verifies the configuration structure and helper methods
 
+const { NavigationConfig } = require('../navigation_config.js');
+
 describe('NavigationConfig helper methods', () => {
   describe('isInPhase()', () => {
     it('should find phaseAgnostic item', () => {
