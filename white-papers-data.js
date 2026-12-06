@@ -150,6 +150,16 @@ function validateWhitePaper(paper) {
   return true;
 }
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;'
+  })[char]);
+}
+
 // Sanitize white paper data before rendering - removes potentially dangerous characters
 function sanitizeWhitePaperData(paper) {
   if (!validateWhitePaper(paper)) {
@@ -160,9 +170,9 @@ function sanitizeWhitePaperData(paper) {
   return {
     ...paper,
     // Escape HTML in text fields to prevent XSS
-    title: paper.title?.replace(/[&<>"'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    description: paper.description?.replace(/[&<>"'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    tags: paper.tags.map(t => t.replace(/[&<>"'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char))
+    title: escapeHtml(paper.title),
+    description: escapeHtml(paper.description),
+    tags: paper.tags.map((tag) => escapeHtml(tag))
   };
 }
 
@@ -192,11 +202,17 @@ const WhitePaperManager = {
 
   // Secure rendering with validation and sanitization
   renderWhitePapers(containerSelector) {
-    const container = document.querySelector(containerSelector);
+    let container = null;
+    if (containerSelector && containerSelector.nodeType === 1) {
+      container = containerSelector;
+    } else if (typeof containerSelector === 'string') {
+      container = document.querySelector(containerSelector);
+    }
     if (!container) return;
 
     const papers = this.getWhitePapers();
-    let html = '<div class="white-papers-grid">';
+    const alreadyGrid = container.classList && container.classList.contains('white-papers-grid');
+    let html = alreadyGrid ? '' : '<div class="white-papers-grid">';
 
     // Security: Validate papers array is not empty or tampered
     if (!Array.isArray(papers) || papers.length === 0) {
@@ -235,10 +251,14 @@ const WhitePaperManager = {
       `;
     });
 
-    html += '</div>';
+    if (!alreadyGrid) html += '</div>';
     container.innerHTML = html;
   }
 };
+
+if (typeof window !== 'undefined') {
+  window.WhitePaperManager = WhitePaperManager;
+}
 
 // Export for module usage
 if (typeof module !== 'undefined' && module.exports) {
