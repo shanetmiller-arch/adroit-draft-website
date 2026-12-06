@@ -35,7 +35,6 @@
   <style>
     /* Background covers all content: brand gradient anchored to the document, not the viewport,
        so every section (hero through contact) sits on the same continuous backdrop. */
-    html, body { min-height: 100%; }
     body {
       background:
         linear-gradient(180deg,
@@ -46,6 +45,7 @@
       background-attachment: fixed;
       background-size: cover;
     }
+    html, body { min-height: 100%; }
     @media (prefers-color-scheme: dark) {
       body {
         background:
@@ -152,120 +152,215 @@
   <script src="white-papers-data.js" defer></script>
   <script src="white-papers-filter.js" defer></script>
   <script src="scripts.js" defer></script>
-  <head>
-    <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
-  </head>
-  <header class="header">
-    <nav class="container">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
+
+  <header class="header" role="banner">
+    <nav class="container" aria-label="Primary navigation">
       <div class="nav">
         <div class="logo">
           <a href="./" aria-label="ADROIT Home">
-            <img src="assets/images/0_ADROIT__Icon.png" alt="ADROIT logo" width="40" height="40" loading="lazy">
+            <img src="assets/images/0_ADROIT__Icon.png" alt="ADROIT logo" width="40" height="40">
           </a>
           <span class="logo-text">ADROIT</span>
         </div>
         <ul class="nav-links" id="nav-links">
-          <li><a href="./" aria-label="Home">Home</a></li>
+          <li><a href="#home" aria-label="Home">Home</a></li>
           <li><a href="#about" aria-label="About">About</a></li>
           <li><a href="#proof" aria-label="Proof">Proof</a></li>
           <li><a href="#workflow" aria-label="Product Workflow">Product Workflow</a></li>
           <li><a href="#portfolio" aria-label="Products">Products</a></li>
           <li><a href="#white-papers" aria-label="White Papers">White Papers</a></li>
+          <li><a href="#engagement-pathways" aria-label="Engagement Pathways">Engagement Pathways</a></li>
           <li><a href="#contact" aria-label="Contact">Contact</a></li>
         </ul>
-        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="nav-toggle" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M3 12h18M3 6h18M3 18h18"/>
           </svg>
+          <span class="visually-hidden">Menu</span>
         </button>
       </div>
     </nav>
   </header>
+
   <main id="main-content">
     <section id="home" class="hero">
       <div class="container">
         <div class="hero-content">
-          <h1>Welcome to ADROIT</h1>
-        </div>
-      </div>
-    </section>
-    <section id="about" class="about">
-      <div class="container">
-        <div class="about-content">
-          <h2>About ADROIT</h2>
-          <p>ADROIT Cyber and Software Corporation translates government consulting execution into production-ready software.</p>
-        </div>
-      </div>
-    </section>
-    <section id="proof" class="proof">
-      <div class="container">
-        <div class="proof-content">
-          <h2>Operational Proof</h2>
-          <p>Operational validation is the core value proposition of ADROIT. We translate real-world consulting execution into government-grade software products.</p>
-        </div>
-      </div>
-    </section>
-    <section id="workflow" class="workflow">
-      <div class="container">
-        <div class="workflow-content">
-          <h2>Product Workflow</h2>
-          <div class="workflow-steps">
-            <div class="workflow-step">
-              <div class="workflow-step__num">1</div>
-              <div class="workflow-step__content">
-                <h3>Phase 1: Scaffold Foundation</h3>
-                <p>Core architecture definition and basic functionality</p>
-              </div>
-            </div>
-            <div class="workflow-step">
-              <div class="workflow-step__num">2</div>
-              <div class="workflow-step__content">
-                <h3>Phase 2: Core Content</h3>
-                <p>Full feature expansion and user experience enhancements</p>
-              </div>
-            </div>
-            <div class="workflow-step">
-              <div class="workflow-step__num">3</div>
-              <div class="workflow-step__content">
-                <h3>Phase 3: Production Release</h3>
-                <p>Deployment and operational support</p>
-              </div>
-            </div>
+          <div class="hero__outcomes-banner">
+            <span class="outcomes-badge">Proof Over Pitch</span>
+            <span class="outcomes-text">Operational Evidence, Not Promises</span>
+          </div>
+          <h1 id="hero-heading">ADROIT Cyber and Software Corporation</h1>
+          <p class="hero__subtitle">Government-grade software, born from real consulting execution.</p>
+          <div class="hero__description">
+            <p>ADEPT and ADROIT translate live government program work into production-ready software products — flagship offerings such as <strong>RMFM</strong> (Risk Management Framework) and <strong>PMRIS</strong> (Program Monitoring Information Reporting System) are direct responses to recurring operational pain points observed across active programs.</p>
+            <p>Innovation is outcome-driven and production-focused, with security, auditability, and sustainability built in from inception.</p>
           </div>
         </div>
       </div>
     </section>
-    <section id="portfolio" class="portfolio">
+
+    <section id="about">
+      <div class="container container--narrow">
+        <div class="section-heading">
+          <h2 id="about-heading">About ADROIT</h2>
+          <p class="lead">A disciplined pipeline from consulting execution to government-grade software products.</p>
+        </div>
+        <p>ADEPT and ADROIT operate as a single lifecycle: consulting execution surfaces recurring operational gaps in government programs, and ADROIT productizes the solutions that address them. The result is a growing product portfolio — anchored today by RMFM and supported by PMRIS — that is structured to accept new additions without architectural redesign.</p>
+        <p>Every product ships with operational proof: validation, security, and auditability are not bolted on at release. They are part of the build from day one.</p>
+      </div>
+    </section>
+
+    <section id="proof">
       <div class="container">
-        <div class="portfolio-content">
-          <h2>Product Portfolio</h2>
-          <div class="portfolio-grid" id="products-container">
-          </div>
+        <div class="section-heading">
+          <h2 id="proof-heading">Proof Points</h2>
+          <p class="lead">Operational Evidence, Not Promises — three pillars that define every ADROIT release.</p>
+        </div>
+        <div class="proof-grid">
+          <article class="proof-card">
+            <h3>Operational Proof</h3>
+            <p>Each product is shaped by live program execution. Features ship because they solve a documented operational pain point, not because they sound good in a brief.</p>
+          </article>
+          <article class="proof-card">
+            <h3>Security Validation</h3>
+            <p>Secure by Design: parameterised data access, input validation at every endpoint, session checks on every call, and sensitive-data logging discipline are mandatory baselines.</p>
+          </article>
+          <article class="proof-card">
+            <h3>Outcome Measurement</h3>
+            <p>Compliance, auditability, and measurable outcomes are tracked from inception. We close the loop between consulting insight and productized capability with hard metrics.</p>
+          </article>
         </div>
       </div>
     </section>
-    <section id="white-papers" class="white-papers">
+
+    <section id="workflow">
       <div class="container">
-        <div class="white-papers-content">
-          <h2>White Papers</h2>
-          <div class="white-papers-grid" id="white-papers-grid">
-          </div>
+        <div class="section-heading">
+          <h2 id="workflow-heading">Product Workflow</h2>
+          <p class="lead">A three-phase lifecycle from scaffold through production release.</p>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-card workflow-step">
+            <h3><span class="workflow-step__num" aria-hidden="true">1</span>Phase 1 — Scaffold</h3>
+            <p>Define core architecture, brand baselines, navigation, and product stubs. Establish security and audit primitives.</p>
+          </article>
+          <article class="workflow-card workflow-step">
+            <h3><span class="workflow-step__num" aria-hidden="true">2</span>Phase 2 — Core Content</h3>
+            <p>Expand each section with the substantive content government program operators actually need: proof points, white papers, engagement pathways.</p>
+          </article>
+          <article class="workflow-card workflow-step">
+            <h3><span class="workflow-step__num" aria-hidden="true">3</span>Phase 3 — Production Release</h3>
+            <p>Harden, monitor, and deploy with continuous compliance and operational telemetry. Promote products to live government programs.</p>
+          </article>
         </div>
       </div>
     </section>
-    <section id="contact" class="contact">
+
+    <section id="portfolio">
       <div class="container">
-        <div class="contact-content">
-          <h2>Contact</h2>
-          <div class="contact-grid">
-            <div class="contact-card">
-              <h3>Contact ADROIT</h3>
-              <p>For government program operators seeking operational proof over marketing promises.</p>
-            </div>
-          </div>
+        <div class="section-heading">
+          <h2 id="portfolio-heading">Product Portfolio</h2>
+          <p class="lead">RMFM is the ADROIT flagship; PMRIS is the emerging program-monitoring suite.</p>
+        </div>
+        <div id="products-container"></div>
+      </div>
+    </section>
+
+    <section id="white-papers">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="white-papers-heading">White Papers</h2>
+          <p class="lead">Technical documentation and operational insights for government program operators.</p>
+          <p class="phase-badge">Phase 2: Core Content</p>
+        </header>
+        <div class="white-papers-filters">
+          <button class="filter-btn active" data-filter="all" type="button">All Papers</button>
+          <button class="filter-btn" data-filter="product" type="button">Product</button>
+          <button class="filter-btn" data-filter="methodology" type="button">Methodology</button>
+          <button class="filter-btn" data-filter="operational" type="button">Operational</button>
+          <button class="filter-btn" data-filter="security" type="button">Security</button>
+        </div>
+        <div class="white-papers-grid" id="white-papers-grid"></div>
+        <p><a href="white-papers.html">View the full White Papers library</a></p>
+      </div>
+    </section>
+
+    <section id="engagement-pathways">
+      <div class="container">
+        <header class="section-heading">
+          <h2 id="pathways-heading">Engagement Pathways</h2>
+          <p class="lead">Tailored on-ramps for government stakeholders evaluating ADROIT products.</p>
+        </header>
+        <div class="pathways-grid">
+          <article class="pathway-card" data-pathway="product-explorer">
+            <h3>Product Explorer</h3>
+            <p class="pathway-description">For program managers scoping fit: walk the RMFM and PMRIS feature surfaces and see how they map to live operational gaps.</p>
+            <ol class="pathway-steps">
+              <li>Review the product portfolio</li>
+              <li>Read the flagship RMFM brief</li>
+              <li>Request a tailored demo</li>
+            </ol>
+            <span class="pathway-status">Active</span>
+          </article>
+          <article class="pathway-card" data-pathway="technical-deep-dive">
+            <h3>Technical Deep Dive</h3>
+            <p class="pathway-description">For architects and security reviewers: trace the secure-by-design baselines, parameterised data access, and audit posture.</p>
+            <ol class="pathway-steps">
+              <li>Read the Security-by-Design white paper</li>
+              <li>Review integration patterns</li>
+              <li>Schedule a threat-model walkthrough</li>
+            </ol>
+            <span class="pathway-status">Active</span>
+          </article>
+          <article class="pathway-card" data-pathway="operational-validation">
+            <h3>Operational Validation</h3>
+            <p class="pathway-description">For operators measuring outcomes: examine the operational proof framework and the consulting-to-products lifecycle.</p>
+            <ol class="pathway-steps">
+              <li>Read the Operational Proof Framework</li>
+              <li>Review the Consulting-to-Products Lifecycle</li>
+              <li>Engage on a pilot program</li>
+            </ol>
+            <span class="pathway-status">Active</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="contact-heading">Contact</h2>
+          <p class="lead">Engage with the ADROIT team about live government program work or productized capability.</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>General Inquiries</h3>
+            <p>For product fit, demos, and partnership conversations.</p>
+            <p><a href="mailto:hello@adroitcsc.com">hello@adroitcsc.com</a></p>
+          </article>
+          <article class="contact-card">
+            <h3>Security Disclosures</h3>
+            <p>Responsible disclosure for vulnerabilities affecting ADROIT products.</p>
+            <p><a href="mailto:security@adroitcsc.com">security@adroitcsc.com</a></p>
+          </article>
+          <article class="contact-card">
+            <h3>Program Engagement</h3>
+            <p>For agency program offices evaluating RMFM or PMRIS deployment.</p>
+            <p><a href="mailto:programs@adroitcsc.com">programs@adroitcsc.com</a></p>
+          </article>
         </div>
       </div>
     </section>
   </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2026 ADROIT Cyber and Software Corporation. Operational proof, not marketing promises.</p>
+    </div>
+  </footer>
 </body>
 </html>
