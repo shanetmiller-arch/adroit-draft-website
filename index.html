@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ADROIT Cyber and Software Corporation — Government-Grade Software Products</title>
-  <meta name="description" content="ADROIT Cyber and Software Corporation translates government consulting execution into production-ready software. Flagship products: PMRIS (Program Monitoring Reporting) and RMFM (Risk Management Framework). Operational proof over marketing promises.">
+  <meta name="description" content="ADROIT Cyber and Software Corporation translates government consulting execution into production-ready software. Flagship products: PMRIS (Program Monitoring Information Reporting System) and RMFM (Risk Management Framework). Operational proof over marketing promises.">
   <meta name="keywords" content="government software, risk management, program monitoring, operational proof, ADROIT, PMRIS, RMFM">
   <meta name="author" content="ADROIT">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141a17">
   <link rel="canonical" href="https://adroitcsc.com">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adroitcsc.com">
@@ -28,15 +29,15 @@
   <link rel="icon" type="image/jpeg" href="assets/images/0_ADROIT__Icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="preload" href="styles.css" as="style">
   <link rel="preload" href="assets/images/0_ADROIT__Icon.png" as="image">
   <style>
     /* Background covers all content: brand gradient anchored to the document, not the viewport,
        so every section (hero through contact) sits on the same continuous backdrop. */
-    html, body { min-height: 100%; }
-    body {
+    html, body {
+      min-height: 100%;
       background:
         linear-gradient(180deg,
           var(--brand-bg-alt) 0%,
@@ -57,57 +58,6 @@
         background-size: cover;
       }
     }
-    main#main-content { display: block; }
-    main#main-content > section { padding: var(--spacing-xxl) 0; }
-    .visually-hidden {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-    }
-    .section-heading { text-align: center; margin-bottom: var(--spacing-xl); }
-    .section-heading h2 { color: var(--brand-primary-dark); font-size: 2rem; margin: 0 0 var(--spacing-sm); }
-    .section-heading .lead { color: var(--brand-text-muted); font-size: 1.125rem; margin: 0 auto; max-width: 56ch; }
-    .proof-grid, .workflow-grid, .pathways-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: var(--spacing-lg);
-    }
-    .proof-card, .workflow-card, .pathway-card, .contact-card {
-      background: var(--brand-bg-alt);
-      border: 1px solid rgba(0,0,0,0.06);
-      border-radius: var(--radius-lg);
-      padding: var(--spacing-lg);
-      box-shadow: var(--shadow-sm);
-    }
-    @media (prefers-color-scheme: dark) {
-      .proof-card, .workflow-card, .pathway-card, .contact-card {
-        background: var(--brand-bg-alt);
-        border-color: rgba(255,255,255,0.08);
-      }
-    }
-    .proof-card h3, .workflow-card h3, .pathway-card h3 { margin-top: 0; color: var(--brand-primary); }
-    .phase-badge {
-      display: inline-block;
-      background: var(--brand-flagship-bg);
-      color: var(--brand-flagship);
-      padding: var(--spacing-xs) var(--spacing-sm);
-      border-radius: var(--radius-pill, 999px);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .workflow-step { position: relative; }
-    .workflow-step__num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: var(--brand-primary); color: #fff; font-weight: 700;
-      margin-right: var(--spacing-sm);
-    }
-    .pathway-status { display: inline-block; margin-top: var(--spacing-sm); font-size: 0.875rem; color: var(--brand-success); font-weight: 600; }
-    .pathway-steps { margin: var(--spacing-sm) 0 0; padding-left: 1.25rem; color: var(--brand-text-muted); }
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-lg); }
-    .container--narrow { max-width: 880px; margin: 0 auto; padding: 0 var(--spacing-md); }
-    .nav-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
   </style>
   <script type="application/ld+json" id="json-ld-org">
   {
@@ -116,11 +66,8 @@
     "name": "ADROIT Cyber and Software Corporation",
     "url": "https://adroitcsc.com",
     "logo": "https://adroitcsc.com/assets/images/0_ADROIT__Icon.png",
-    "description": "Translating government consulting execution into production-ready software products. Flagship: RMFM Risk Management Framework and PMRIS Program Monitoring Reporting System.",
+    "description": "Translating government consulting execution into production-ready software products. Flagship: RMFM Risk Management Framework and PMRIS Program Monitoring Information Reporting System.",
     "foundingDate": "2026",
-    "sameAs": [
-      "https://adroitcsc.com/about"
-    ],
     "department": {
       "@type": "Organization",
       "name": "ADEPT",
@@ -132,16 +79,284 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "ADROIT Cyber and Software Corporation",
+    "name": "ADROIT Innovation House",
     "description": "Proof Over Pitch — Operational Evidence, Not Promises. Government-grade software products through disciplined innovation.",
     "url": "https://adroitcsc.com",
-    "inLanguage": "en-US",
-    "potentialAction": {
-      "@type": "ReadAction",
-      "target": "https://adroitcsc.com/white-papers"
-    }
+    "inLanguage": "en-US"
   }
   </script>
+</head>
+<body data-page="home">
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
+  <header class="header">
+    <nav class="container" aria-label="Primary">
+      <div class="nav">
+        <div class="logo">
+          <a href="#home" aria-label="ADROIT Home">
+            <img src="assets/images/0_ADROIT__Icon.png" alt="ADROIT logo" width="40" height="40">
+          </a>
+          <span class="logo-text">ADROIT</span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link" data-phase="all" aria-label="Home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-phase="all" aria-label="About">About</a></li>
+          <li><a href="#proof" class="nav-link" data-phase="1" aria-label="Proof">Proof</a></li>
+          <li><a href="#workflow" class="nav-link" data-phase="1" aria-label="Product Workflow">Workflow</a></li>
+          <li><a href="#portfolio" class="nav-link" data-phase="1" aria-label="Products">Products</a></li>
+          <li><a href="#engagement-pathways" class="nav-link" data-phase="1" aria-label="Engagement Pathways">Pathways</a></li>
+          <li><a href="#white-papers" class="nav-link" data-phase="2" aria-label="White Papers">Papers</a></li>
+          <li><a href="#contact" class="nav-link" data-phase="all" aria-label="Contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section id="home" class="hero">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="kicker">ADROIT Cyber and Software Corporation</p>
+          <h1>ADROIT Innovation House</h1>
+          <p class="hero__subtitle">Proof Over Pitch</p>
+          <p class="hero-lead">Operational Evidence, Not Promises. Government-grade software, taken from live program work and built so an auditor can follow every claim back to its source.</p>
+          <div class="hero__outcomes-banner">
+            <span class="outcomes-badge">Secure by Design</span>
+            <span class="outcomes-text">Auditability and compliance are in the first design, not a later retrofit.</span>
+          </div>
+          <div class="hero-actions">
+            <a class="cta-primary" href="#portfolio">Review the portfolio</a>
+            <a class="cta-secondary" href="#proof">Inspect the proof</a>
+          </div>
+        </div>
+        <aside class="dossier" aria-label="Current program dossier">
+          <p class="kicker">File AD-01 · Phase 1</p>
+          <img class="dossier-mark" src="assets/images/0_ADROIT__Landscape_Small.png" alt="ADROIT wordmark" width="220" height="56">
+          <h2>Two products. One evidence chain.</h2>
+          <ol>
+            <li>
+              <strong>RMFM</strong>
+              <span>Risk Management Framework — the flagship, in active development.</span>
+            </li>
+            <li>
+              <strong>PMRIS</strong>
+              <span>Program Monitoring Information Reporting System — planned, scoped from oversight work.</span>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about-layout">
+        <div>
+          <p class="kicker">About</p>
+          <h2>Consulting execution, then the product</h2>
+          <p>ADEPT and ADROIT share one lifecycle. Consulting execution on live government programs surfaces the same gaps often enough to justify software. ADROIT turns that record into government-grade products with security, auditability, and sustainability present from inception.</p>
+          <p>The portfolio is structured so the next product can be added without an architectural redesign. RMFM is the flagship. PMRIS is the monitoring counterpart. Both are answers to operational pain, not a catalog assembled in advance.</p>
+        </div>
+        <aside class="mission-panel" id="mission">
+          <p class="kicker">Mission-Led</p>
+          <h3>What we will defend</h3>
+          <p>Outcome measurement beats a pitch. A capability ships when operators can show the evidence, the control, and the compliance trail without rewriting the story for the review.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="proof" class="proof">
+      <div class="container">
+        <header class="section-heading">
+          <p class="kicker">Validation</p>
+          <h2>Operational Proof</h2>
+          <p class="lead">Three checks we apply before a capability is treated as real. Marketing language does not pass any of them.</p>
+        </header>
+        <div class="proof-grid">
+          <article class="proof-card">
+            <h3>Operational Proof</h3>
+            <p>The workflow has been run against a live program constraint. If the only demonstration is a scripted tour, it is not proof.</p>
+          </article>
+          <article class="proof-card">
+            <h3>Security Validation</h3>
+            <p>Secure by Design means the control, the log, and the authorization boundary are specified with the feature. Security validation is a gate, not a paragraph in a proposal.</p>
+          </article>
+          <article class="proof-card">
+            <h3>Outcome Measurement</h3>
+            <p>Each product names the operational outcome it changes — time-to-evidence, open findings, report cadence — and shows how that outcome is counted.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="workflow">
+      <div class="container">
+        <header class="section-heading">
+          <p class="kicker">Product lifecycle</p>
+          <h2>Product Workflow</h2>
+          <p class="lead">PMRIS and RMFM are in the scaffold phase. The same three gates apply when the portfolio grows.</p>
+        </header>
+        <div class="workflow-steps">
+          <article class="workflow-step">
+            <div class="workflow-step__num">1</div>
+            <div class="workflow-step__content">
+              <h3>Phase 1: Scaffold Foundation</h3>
+              <p>Core architecture, data boundaries, and the minimum loop an operator can exercise. This is the current phase.</p>
+            </div>
+          </article>
+          <article class="workflow-step">
+            <div class="workflow-step__num">2</div>
+            <div class="workflow-step__content">
+              <h3>Phase 2: Core Content</h3>
+              <p>Full feature expansion, white papers, and the evidence pack a reviewer can read without a briefing.</p>
+            </div>
+          </article>
+          <article class="workflow-step">
+            <div class="workflow-step__num">3</div>
+            <div class="workflow-step__content">
+              <h3>Phase 3: Production Release</h3>
+              <p>Deployment, operational support, and a sustained audit trail after go-live.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="engagement-pathways" class="engagement">
+      <div class="container">
+        <header class="section-heading">
+          <p class="phase-badge">Phase 1</p>
+          <h2>Engagement Pathways</h2>
+          <p class="lead">Discover how government stakeholders engage the work: operators and architects choose a path, and each path is a review, not a pitch.</p>
+        </header>
+        <div class="pathways-grid">
+          <article class="pathway-card analytics-track" data-pathway="product-explorer" aria-labelledby="pathway-explorer-title">
+            <div class="pathway-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+              </svg>
+            </div>
+            <h3 id="pathway-explorer-title">Product Explorer</h3>
+            <div class="pathway-description">
+              <p>For program operators who need the portfolio map before they spend time in a working session.</p>
+              <ol class="pathway-steps">
+                <li>Survey PMRIS and the RMFM flagship side by side.</li>
+                <li>Match each capability to a gap already seen in the program.</li>
+              </ol>
+            </div>
+            <p class="pathway-status">Active</p>
+          </article>
+          <article class="pathway-card analytics-track" data-pathway="technical-deep-dive" aria-labelledby="pathway-dive-title">
+            <div class="pathway-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 7h16M4 12h16M4 17h10"/>
+                <circle cx="18" cy="17" r="2"/>
+              </svg>
+            </div>
+            <h3 id="pathway-dive-title">Technical Deep Dive</h3>
+            <div class="pathway-description">
+              <p>For architects who want the control boundaries, the data model, and the audit trail design.</p>
+              <ol class="pathway-steps">
+                <li>Read the product white paper for the system under review.</li>
+                <li>Walk the security validation notes with the engineering lead.</li>
+              </ol>
+            </div>
+            <p class="pathway-status">Active</p>
+          </article>
+          <article class="pathway-card analytics-track" data-pathway="operational-validation" aria-labelledby="pathway-validation-title">
+            <div class="pathway-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="8"/>
+                <path d="M8.5 12.2l2.3 2.3 4.7-5"/>
+              </svg>
+            </div>
+            <h3 id="pathway-validation-title">Operational Validation</h3>
+            <div class="pathway-description">
+              <p>For operators who will only accept a capability that has already survived a real reporting cycle.</p>
+              <ol class="pathway-steps">
+                <li>Bring one live program scenario, not a hypothetical.</li>
+                <li>Compare the output to the evidence the reviewer will actually ask for.</li>
+              </ol>
+            </div>
+            <p class="pathway-status">Active</p>
+          </article>
+        </div>
+        <div class="pathways-phase-info">
+          <h3>Phase 1 Scaffold Foundation</h3>
+          <p>These pathways are the Phase 1 scaffold. They are Active for government stakeholders while the products are still being proven in the field.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <header class="section-heading">
+          <p class="kicker">Portfolio</p>
+          <h2>Product Portfolio</h2>
+          <p class="lead">RMFM is the flagship Risk Management Framework. PMRIS is the Emerging Suite of Program Monitoring Information Reporting System. Both sit on the same evidence chain.</p>
+        </header>
+        <div id="products-container" class="products-mount" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="white-papers" class="white-papers">
+      <div class="container">
+        <header class="section-heading white-papers-header">
+          <p class="kicker">Phase 2 · Core content</p>
+          <h2>White Papers</h2>
+          <p class="lead">Technical documentation and operational notes for reviewers who would rather read the record than attend the briefing. The full shelf lives on the <a href="white-papers.html">white papers page</a>.</p>
+        </header>
+        <div class="white-papers-filters" role="toolbar" aria-label="Filter white papers">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All papers</button>
+          <button class="filter-btn" type="button" data-filter="product" aria-pressed="false">Product</button>
+          <button class="filter-btn" type="button" data-filter="methodology" aria-pressed="false">Methodology</button>
+          <button class="filter-btn" type="button" data-filter="operational" aria-pressed="false">Operational</button>
+          <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security</button>
+        </div>
+        <div class="white-papers-grid" id="white-papers-grid" aria-label="White papers collection"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <header class="section-heading">
+          <p class="kicker">Contact</p>
+          <h2>Start from the work, not a form</h2>
+          <p class="lead">For government program operators who want operational proof. Pick the pathway that matches the question you already have.</p>
+        </header>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>Portfolio review</h3>
+            <p>Start with the two products currently on the scaffold and the evidence each one is built to produce.</p>
+            <a href="#portfolio">Open the portfolio</a>
+          </article>
+          <article class="contact-card">
+            <h3>Technical record</h3>
+            <p>Read the white papers before requesting time. The security and lifecycle notes are written for architects.</p>
+            <a href="white-papers.html">Read the white papers</a>
+          </article>
+          <article class="contact-card">
+            <h3>Validation session</h3>
+            <p>Bring a live scenario. The operational validation pathway is how a working session gets on the calendar.</p>
+            <a href="#engagement-pathways">Choose a pathway</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div>
+        <p class="footer-mark">ADROIT</p>
+        <p>Proof Over Pitch. Operational evidence, not promises.</p>
+      </div>
+      <p>© 2026 ADROIT Cyber and Software Corporation</p>
+    </div>
+  </footer>
   <script src="performance_config.js" defer></script>
   <script src="performance.js" defer></script>
   <script src="analytics_config.js" defer></script>
@@ -152,120 +367,5 @@
   <script src="white-papers-data.js" defer></script>
   <script src="white-papers-filter.js" defer></script>
   <script src="scripts.js" defer></script>
-  <head>
-    <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
-  </head>
-  <header class="header">
-    <nav class="container">
-      <div class="nav">
-        <div class="logo">
-          <a href="./" aria-label="ADROIT Home">
-            <img src="assets/images/0_ADROIT__Icon.png" alt="ADROIT logo" width="40" height="40" loading="lazy">
-          </a>
-          <span class="logo-text">ADROIT</span>
-        </div>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="./" aria-label="Home">Home</a></li>
-          <li><a href="#about" aria-label="About">About</a></li>
-          <li><a href="#proof" aria-label="Proof">Proof</a></li>
-          <li><a href="#workflow" aria-label="Product Workflow">Product Workflow</a></li>
-          <li><a href="#portfolio" aria-label="Products">Products</a></li>
-          <li><a href="#white-papers" aria-label="White Papers">White Papers</a></li>
-          <li><a href="#contact" aria-label="Contact">Contact</a></li>
-        </ul>
-        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 12h18M3 6h18M3 18h18"/>
-          </svg>
-        </button>
-      </div>
-    </nav>
-  </header>
-  <main id="main-content">
-    <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <h1>Welcome to ADROIT</h1>
-        </div>
-      </div>
-    </section>
-    <section id="about" class="about">
-      <div class="container">
-        <div class="about-content">
-          <h2>About ADROIT</h2>
-          <p>ADROIT Cyber and Software Corporation translates government consulting execution into production-ready software.</p>
-        </div>
-      </div>
-    </section>
-    <section id="proof" class="proof">
-      <div class="container">
-        <div class="proof-content">
-          <h2>Operational Proof</h2>
-          <p>Operational validation is the core value proposition of ADROIT. We translate real-world consulting execution into government-grade software products.</p>
-        </div>
-      </div>
-    </section>
-    <section id="workflow" class="workflow">
-      <div class="container">
-        <div class="workflow-content">
-          <h2>Product Workflow</h2>
-          <div class="workflow-steps">
-            <div class="workflow-step">
-              <div class="workflow-step__num">1</div>
-              <div class="workflow-step__content">
-                <h3>Phase 1: Scaffold Foundation</h3>
-                <p>Core architecture definition and basic functionality</p>
-              </div>
-            </div>
-            <div class="workflow-step">
-              <div class="workflow-step__num">2</div>
-              <div class="workflow-step__content">
-                <h3>Phase 2: Core Content</h3>
-                <p>Full feature expansion and user experience enhancements</p>
-              </div>
-            </div>
-            <div class="workflow-step">
-              <div class="workflow-step__num">3</div>
-              <div class="workflow-step__content">
-                <h3>Phase 3: Production Release</h3>
-                <p>Deployment and operational support</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="portfolio" class="portfolio">
-      <div class="container">
-        <div class="portfolio-content">
-          <h2>Product Portfolio</h2>
-          <div class="portfolio-grid" id="products-container">
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="white-papers" class="white-papers">
-      <div class="container">
-        <div class="white-papers-content">
-          <h2>White Papers</h2>
-          <div class="white-papers-grid" id="white-papers-grid">
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="contact" class="contact">
-      <div class="container">
-        <div class="contact-content">
-          <h2>Contact</h2>
-          <div class="contact-grid">
-            <div class="contact-card">
-              <h3>Contact ADROIT</h3>
-              <p>For government program operators seeking operational proof over marketing promises.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
 </body>
 </html>

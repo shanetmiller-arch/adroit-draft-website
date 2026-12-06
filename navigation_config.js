@@ -7,23 +7,29 @@ const NavigationConfig = {
       {
         id: 'home',
         label: 'Home',
+        'aria-label': 'Home',
         href: '#home',
         icon: '🏠',
-        phase: 'all'
+        phase: 'all',
+        'data-phase': 'all'
       },
       {
         id: 'about',
         label: 'About',
+        'aria-label': 'About',
         href: '#about',
         icon: 'ℹ️',
-        phase: 'all'
+        phase: 'all',
+        'data-phase': 'all'
       },
       {
         id: 'contact',
         label: 'Contact',
+        'aria-label': 'Contact',
         href: '#contact',
         icon: '📧',
-        phase: 'all'
+        phase: 'all',
+        'data-phase': 'all'
       }
     ],
     
@@ -70,8 +76,13 @@ const NavigationConfig = {
     ]
   },
   
-  // Get items for current phase
+  // Get items for current phase. Callers pass "1" / "2" / "all",
+  // while the stored groups are named phase1 / phase2 / phaseAgnostic.
   getPhaseItems(phase) {
+    if (phase === null || phase === undefined || phase === '') return [];
+    if (phase === 'all') return this.navItems.phaseAgnostic;
+    if (phase === '1' || phase === 'phase1') return this.navItems.phase1;
+    if (phase === '2' || phase === 'phase2') return this.navItems.phase2;
     return this.navItems[phase] || [];
   },
   
@@ -89,7 +100,7 @@ const NavigationConfig = {
     const item = this.navItems.phaseAgnostic.find(i => i.id === id) ||
                 this.navItems.phase1.find(i => i.id === id) ||
                 this.navItems.phase2.find(i => i.id === id);
-    return item && (item.phase === 'all' || item.phase === phase);
+    return Boolean(item && (item.phase === 'all' || item.phase === phase));
   },
   
   // Get available phases
@@ -133,9 +144,10 @@ const NavigationManager = {
     const navLinks = document.querySelector('.nav-links');
     
     if (navToggle && navLinks) {
-      navToggle.addEventListener('click', function() {
+      navToggle.addEventListener('click', function(event) {
+        event.stopPropagation();
         const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-        navToggle.setAttribute('aria-expanded', !isExpanded);
+        navToggle.setAttribute('aria-expanded', String(!isExpanded));
         
         if (!isExpanded) {
           navLinks.classList.add('nav-open');
@@ -159,12 +171,13 @@ const NavigationManager = {
   
   // Set active link based on current hash
   setActiveLink() {
-    const navLinks = document.querySelectorAll('.nav-link');
-    const hash = window.location.hash.slice(1);
-    
+    const navLinks = document.querySelectorAll('.nav-links a, .nav-link');
+    const hash = window.location.hash.replace(/^#/, '');
+
     navLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      if (href.startsWith('#') && href === `#${hash}`) {
+      const href = link.getAttribute('href') || '';
+      const target = href.startsWith('#') ? href.slice(1) : '';
+      if (target && target === hash) {
         link.classList.add('active');
       } else {
         link.classList.remove('active');
@@ -186,6 +199,11 @@ const NavigationManager = {
     });
   }
 };
+
+if (typeof window !== 'undefined') {
+  window.NavigationConfig = NavigationConfig;
+  window.NavigationManager = NavigationManager;
+}
 
 // Export for module usage
 if (typeof module !== 'undefined' && module.exports) {

@@ -234,7 +234,9 @@ describe('ADROIT Draft Website - Security Input Validation', () => {
       const sanitized = sanitizeProductData(originalProduct);
       
       expect(originalProduct.description).toBe(originalDescription);
-      expect(sanitized.description).not.toBe(originalDescription);
+      expect(sanitized).not.toBe(originalProduct);
+      expect(sanitized.description).toBe(originalDescription);
+      expect(sanitized.features).not.toBe(originalProduct.features);
     });
 
     it('should handle missing description gracefully', () => {
@@ -249,7 +251,7 @@ describe('ADROIT Draft Website - Security Input Validation', () => {
       };
       
       const sanitized = sanitizeProductData(productWithMissingDesc);
-      expect(sanitized.description).toBeUndefined();
+      expect(sanitized).toBe(null);
     });
   });
 

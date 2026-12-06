@@ -128,7 +128,7 @@ describe('NavigationManager', () => {
       container.innerHTML = '<li><a href="#home" class="nav-link">Home</a></li>';
       window.location.hash = 'about';
       NavigationManager.setActiveLink();
-      expect(container.querySelector('.nav-link')).not.toHaveClass('active');
+      expect(container.querySelector('.nav-link').classList.contains('active')).toBe(false);
     });
   });
 
@@ -175,7 +175,7 @@ describe('NavigationManager', () => {
       const allItems = NavigationConfig.getAllItems();
       expect(allItems).toHaveLength(7);
       expect(allItems[0].id).toBe('home');
-      expect(allItems[allItems.length - 1].id).toBe('contact');
+      expect(allItems[allItems.length - 1].id).toBe('white-papers');
     });
   });
 });

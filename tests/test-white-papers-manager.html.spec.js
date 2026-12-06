@@ -33,15 +33,12 @@ it('should render white papers in correct order (Phase 1 before Phase 2)', () =>
   expect(cards.length).toBeGreaterThan(0);
 
   // Check Phase 1 papers come before Phase 2
-  let lastPhase = 'Phase 0';
-  cards.forEach(card => {
-    const phase = card.getAttribute('data-phase');
-    if (phase !== 'Phase 0' && phase !== 'Phase 1' && phase !== 'Phase 2') {
-      // Skip Phase 0 (no papers)
-    }
-    expect(phase).toBeLessThanOrEqual(lastPhase);
-    lastPhase = phase;
-  });
+  const phases = Array.from(cards).map((card) => card.getAttribute('data-phase'));
+  const firstPhase2 = phases.indexOf('Phase 2');
+  const lastPhase1 = phases.lastIndexOf('Phase 1');
+  expect(phases).toContain('Phase 1');
+  expect(phases).toContain('Phase 2');
+  expect(lastPhase1).toBeLessThan(firstPhase2);
 });
 
 it('should apply featured class to isFeatured papers', () => {

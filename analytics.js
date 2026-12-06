@@ -243,6 +243,10 @@ const Analytics = {
   }
 };
 
+if (typeof window !== 'undefined') {
+  window.Analytics = Analytics;
+}
+
 // Export for module usage
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = Analytics;

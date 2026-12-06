@@ -44,7 +44,7 @@ describe('Navigation Integration Tests', () => {
   });
 
   afterEach(() => {
-    dom.window.clearInterval = require('jsdom').JSDOMEnvironment.prototype.clearInterval;
+    if (dom && dom.window) dom.window.close();
   });
 
   describe('Complete navigation flow', () => {
@@ -87,11 +87,12 @@ describe('Navigation Integration Tests', () => {
       // Set up initial state
       window.location.hash = 'home';
       const { NavigationManager } = require('../navigation_config.js');
+      NavigationManager.render('#nav-links');
       NavigationManager.setActiveLink();
-      
-      // Update to phase 2
+
+      // Update to phase 2 — phase-2 links stay available
       NavigationManager.updatePhase('2');
-      
+
       expect(container.innerHTML).toContain('White Papers');
     });
   });
@@ -184,7 +185,9 @@ describe('Navigation Integration Tests', () => {
 
     it('should update aria-expanded on toggle click', () => {
       const navToggle = document.querySelector('.nav-toggle');
-      
+      const { NavigationManager } = require('../navigation_config.js');
+      NavigationManager.initMobileNav();
+
       navToggle.click();
       expect(navToggle.getAttribute('aria-expanded')).toBe('true');
       
