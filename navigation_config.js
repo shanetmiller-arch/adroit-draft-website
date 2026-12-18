@@ -191,3 +191,22 @@ const NavigationManager = {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { NavigationConfig, NavigationManager };
 }
+
+if (typeof document !== 'undefined') {
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (navToggle && navLinks && !navToggle.dataset.navBound) {
+    navToggle.dataset.navBound = 'true';
+    navToggle.addEventListener('click', function () {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!isExpanded));
+      navLinks.classList.toggle('nav-open', !isExpanded);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('nav-open');
+      });
+    });
+  }
+}

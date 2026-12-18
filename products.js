@@ -76,20 +76,28 @@ function validateProduct(product) {
   return true;
 }
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;'
+  })[char]);
+}
+
 // Sanitize product data before rendering - removes potentially dangerous characters
 function sanitizeProductData(product) {
   if (!validateProduct(product)) {
     return null;
   }
-  
-  // Clone product to avoid mutating original data (immutability)
+
   return {
     ...product,
-    // Escape HTML in text fields to prevent XSS
-    description: product.description?.replace(/[&<>&quot;'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    name: product.name?.replace(/[&<>&quot;'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    fullName: product.fullName?.replace(/[&<>&quot;'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    features: product.features.map(f => f.replace(/[&<>&quot;'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char))
+    description: escapeHtml(product.description),
+    name: escapeHtml(product.name),
+    fullName: escapeHtml(product.fullName),
+    features: product.features.map((feature) => escapeHtml(feature))
   };
 }
 
@@ -111,11 +119,17 @@ const ProductManager = {
 
   // Secure rendering with validation and sanitization
   renderProducts(containerSelector) {
-    const container = document.querySelector(containerSelector);
+    let container = null;
+    if (containerSelector && containerSelector.nodeType === 1) {
+      container = containerSelector;
+    } else if (typeof containerSelector === 'string') {
+      container = document.querySelector(containerSelector);
+    }
     if (!container) return;
 
     const products = this.getProducts();
-    let html = '<div class="portfolio-grid">';
+    const alreadyGrid = container.classList && container.classList.contains('portfolio-grid');
+    let html = alreadyGrid ? '' : '<div class="portfolio-grid">';
 
     // Security: Validate products array is not empty or tampered
     if (!Array.isArray(products) || products.length === 0) {
@@ -129,24 +143,24 @@ const ProductManager = {
       const imageSrc = flagship.imageUrl || 'assets/images/0_ADROIT_Small.png';
       html += `
         <article class="portfolio-card portfolio-card--flagship">
-          <a href="#${flagship.id}" class="portfolio-card-link">
-            <img src="${imageSrc}" alt="${flagship.name}" class="portfolio-image" loading="lazy">
+          <a href="${flagship.id}.html" class="portfolio-card-link">
+            <img src="${imageSrc}" alt="${escapeHtml(flagship.name)}" class="portfolio-image" loading="lazy">
             <div class="portfolio-content">
               <span class="portfolio-badge portfolio-badge--flagship">Flagship Product</span>
-              <span class="portfolio-badge">${flagship.category}</span>
-              <h3 class="portfolio-title">${flagship.fullName}</h3>
-              <p class="portfolio-description">${flagship.description}</p>
+              <span class="portfolio-badge">${escapeHtml(flagship.category)}</span>
+              <h3 class="portfolio-title">${escapeHtml(flagship.fullName)}</h3>
+              <p class="portfolio-description">${escapeHtml(flagship.description)}</p>
               <ul class="portfolio-features">
-                ${flagship.features.map(feature => `<li>${feature}</li>`).join('')}
+                ${flagship.features.map(feature => `<li>${escapeHtml(feature)}</li>`).join('')}
               </ul>
               <div class="portfolio-meta">
                 <span class="status-badge ${flagship.statusBadge}">${flagship.status}</span>
                 <span class="maturity-indicator ${flagship.maturityLevel}">${flagship.maturityLevel}</span>
                 <span class="flagship-indicator">★</span>
               </div>
-              <a href="#${flagship.id}" class="portfolio-link" aria-label={`Learn more about ${flagship.name}`}>
+              <span class="portfolio-link" aria-label="Learn more about ${escapeHtml(flagship.name)}">
                 Learn more &rarr;
-              </a>
+              </span>
             </div>
           </a>
         </article>
@@ -159,32 +173,36 @@ const ProductManager = {
       const imageSrc = product.imageUrl || 'assets/images/0_ADROIT_Small.png';
       html += `
         <article class="portfolio-card">
-          <a href="#${product.id}" class="portfolio-card-link">
-            <img src="${imageSrc}" alt="${product.name}" class="portfolio-image" loading="lazy">
+          <a href="${product.id}.html" class="portfolio-card-link">
+            <img src="${imageSrc}" alt="${escapeHtml(product.name)}" class="portfolio-image" loading="lazy">
             <div class="portfolio-content">
-              <span class="portfolio-badge">${product.category}</span>
-              <h3 class="portfolio-title">${product.fullName}</h3>
-              <p class="portfolio-description">${product.description}</p>
+              <span class="portfolio-badge">${escapeHtml(product.category)}</span>
+              <h3 class="portfolio-title">${escapeHtml(product.fullName)}</h3>
+              <p class="portfolio-description">${escapeHtml(product.description)}</p>
               <ul class="portfolio-features">
-                ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                ${product.features.map(feature => `<li>${escapeHtml(feature)}</li>`).join('')}
               </ul>
               <div class="portfolio-meta">
                 <span class="status-badge ${product.statusBadge}">${product.status}</span>
                 <span class="maturity-indicator ${product.maturityLevel}">${product.maturityLevel}</span>
               </div>
-              <a href="#${product.id}" class="portfolio-link" aria-label={`Learn more about ${product.name}`}>
+              <span class="portfolio-link" aria-label="Learn more about ${escapeHtml(product.name)}">
                 Learn more &rarr;
-              </a>
+              </span>
             </div>
           </a>
         </article>
       `;
     });
 
-    html += '</div>';
+    if (!alreadyGrid) html += '</div>';
     container.innerHTML = html;
   }
 };
+
+if (typeof window !== 'undefined') {
+  window.ProductManager = ProductManager;
+}
 
 // Export for module usage
 if (typeof module !== 'undefined' && module.exports) {

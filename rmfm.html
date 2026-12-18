@@ -77,9 +77,9 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .badge--flagship { background: var(--brand-flagship-bg); color: var(--brand-flagship); }
-    .badge--phase { background: var(--maturity-developing-bg); color: var(--maturity-developing); }
-    .badge--status { background: var(--maturity-stable-bg); color: var(--maturity-stable); }
+    .badge--flagship { background: var(--brand-flagship-bg); color: #5b21b6; }
+    .badge--phase { background: var(--maturity-developing-bg); }
+    .badge--status { background: var(--maturity-stable-bg); }
     .capabilities-matrix {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -95,6 +95,9 @@
     }
     @media (prefers-color-scheme: dark) {
       .capability-card { background: var(--brand-bg-alt); border-color: rgba(255,255,255,0.08); }
+      .badge--flagship { color: #ddd6fe; }
+      .cta-primary { background: #1d4ed8; color: #fff; }
+      .cta-secondary { color: #dbeafe; border-color: #93c5fd; }
     }
     .capability-card h3 { margin-top: 0; color: var(--brand-primary); font-size: 1.125rem; }
     .capability-card p { color: var(--brand-text-muted); margin: var(--spacing-sm) 0 0; }
@@ -170,7 +173,7 @@
       <div class="nav">
         <div class="logo">
           <a href="./" aria-label="ADROIT Home">
-            <img src="assets/images/0_ADROIT__Icon.png" alt="ADROIT logo" width="40" height="40" loading="lazy">
+            <img src="assets/images/0_ADROIT__Icon.png" alt="ADROIT logo" width="40" height="40">
           </a>
           <span class="logo-text">ADROIT</span>
         </div>
@@ -276,7 +279,7 @@
     </section>
   </main>
 
-  <footer role="contentinfo">
+  <footer class="footer" role="contentinfo">
     <div class="container">
       <p>&copy; 2026 ADROIT Cyber and Software Corporation &mdash; Proof Over Pitch.</p>
     </div>
