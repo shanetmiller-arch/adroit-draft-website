@@ -4,86 +4,86 @@
 const whitePaperStubs = [
   {
     id: 'pmris-paper',
-    title: 'PMRIS: Program Monitoring Reporting System',
+    title: 'PMRIS: Planning, Management, Implementation and Reporting',
     category: 'product',
-    description: 'Comprehensive documentation on the Emerging Suite of Program Monitoring Information Reporting System architecture, features, and operational deployment guidelines for government programs.',
+    description: 'What “real-time” means for a program office: the event, the cadence template, and the evidence a reviewer can open inside the PMRIS suite.',
     phase: 'Phase 1',
     status: 'draft',
     author: 'ADROIT Engineering Team',
-    date: '2026-05-06',
+    date: '2026-07-01',
     tags: ['monitoring', 'reporting', 'governance'],
     readTime: 15,
-    downloadUrl: '#',
+    downloadUrl: '',
     isFeatured: false
   },
   {
     id: 'operational-proof-paper',
     title: 'Operational Proof Framework',
     category: 'methodology',
-    description: 'Documentation of ADROIT\'s operational proof methodology—how consulting execution translates into validated software products with measurable outcomes for government programs.',
+    description: 'The test a claim must pass before it appears here: source event, reviewer, and outcome — modeled results stay labeled until cleared.',
     phase: 'Phase 2',
     status: 'in-progress',
     author: 'ADROIT Operations Team',
-    date: '2026-05-06',
+    date: '2026-09-01',
     tags: ['methodology', 'validation', 'outcomes'],
     readTime: 12,
-    downloadUrl: '#',
+    downloadUrl: '',
     isFeatured: true
   },
   {
     id: 'rmfm-paper',
-    title: 'RMFM: Risk Management Framework',
+    title: 'RMFM: Risk Management Framework Module',
     category: 'product',
-    description: 'Flagship product documentation covering risk assessment capabilities, audit trail mechanisms, compliance reporting features, and integration with operational insights systems.',
+    description: 'How a control change, an approval, and a reviewer action stay in one cited trail through an authorization package — available under controlled distribution.',
     phase: 'Phase 1',
     status: 'draft',
     author: 'ADROIT Risk Management Team',
-    date: '2026-05-06',
+    date: '2026-07-01',
     tags: ['risk', 'compliance', 'audit', 'flagship'],
     readTime: 20,
-    downloadUrl: '#',
+    downloadUrl: '',
     isFeatured: true
   },
   {
     id: 'security-design-paper',
     title: 'Security-by-Design Implementation',
     category: 'security',
-    description: 'Technical white paper on embedding security, auditability, and compliance from inception. Covers validation frameworks, threat modeling, and secure development practices.',
+    description: 'Threat model for the reporting path: who can edit a control, who can export a POA&M, and what is logged at each step.',
     phase: 'Phase 2',
     status: 'in-progress',
     author: 'ADROIT Security Team',
     date: '2026-05-06',
     tags: ['security', 'compliance', 'threat-modeling', 'devops'],
     readTime: 18,
-    downloadUrl: '#',
+    downloadUrl: '',
     isFeatured: true
   },
   {
     id: 'integration-patterns-paper',
     title: 'Government Program Integration Patterns',
     category: 'operational',
-    description: 'Documented patterns and best practices for integrating software solutions into live government program operations. Includes deployment strategies and operational support frameworks.',
+    description: 'How RMFM and PMRIS exchange signal without a second data entry, and what stays inside the program boundary.',
     phase: 'Phase 2',
     status: 'in-progress',
     author: 'ADROIT Integration Team',
     date: '2026-05-06',
     tags: ['integration', 'deployment', 'operations', 'governance'],
     readTime: 14,
-    downloadUrl: '#',
+    downloadUrl: '',
     isFeatured: false
   },
   {
     id: 'lifecycle-paper',
     title: 'Consulting-to-Products Lifecycle',
     category: 'methodology',
-    description: 'Framework documenting how ADEPT and ADROIT translate real-world consulting execution into production-ready software products. Covers discovery, validation, and productization phases.',
+    description: 'The handoff from an ADEPT engagement note to a product requirement — including what is refused when the gap is a one-off.',
     phase: 'Phase 2',
     status: 'in-progress',
     author: 'ADROIT Methodology Team',
     date: '2026-05-06',
     tags: ['lifecycle', 'productization', 'consulting', 'transformation'],
     readTime: 16,
-    downloadUrl: '#',
+    downloadUrl: '',
     isFeatured: true
   }
 ];
@@ -229,24 +229,30 @@ const WhitePaperManager = {
       const sanitized = sanitizeWhitePaperData(paper);
       if (!sanitized) return;
 
-      html += `
-        <article class="white-paper-card ${sanitized.isFeatured ? 'white-paper-card--featured' : ''}" data-category="${sanitized.category}" data-phase="${sanitized.phase}">
-          <a href="${sanitized.downloadUrl}" class="white-paper-link" aria-label="Read ${sanitized.title}">
+      const hasDownload = Boolean(paper.downloadUrl) && paper.downloadUrl !== '#';
+      const statusLabel = hasDownload ? sanitized.status : `${sanitized.status} — request briefing`;
+      const body = `
             <div class="white-paper-content">
               <span class="paper-category-badge">${sanitized.category}</span>
               <h2 class="white-paper-title">${sanitized.title}</h2>
               <p class="white-paper-description">${sanitized.description}</p>
               <div class="paper-meta">
                 <span class="paper-phase">${sanitized.phase}</span>
-                <span class="paper-status">${sanitized.status}</span>
+                <span class="paper-status">${statusLabel}</span>
                 <span class="paper-author">${sanitized.author}</span>
               </div>
               <div class="paper-tags">
                 ${sanitized.tags.map(tag => `<span class="paper-tag">${tag}</span>`).join('')}
               </div>
               <span class="paper-read-time">${sanitized.readTime} min read</span>
-            </div>
-          </a>
+              ${hasDownload ? '' : '<span class="paper-status-note">Draft / controlled distribution</span>'}
+            </div>`;
+
+      html += `
+        <article class="white-paper-card ${sanitized.isFeatured ? 'white-paper-card--featured' : ''}" data-category="${sanitized.category}" data-phase="${sanitized.phase}">
+          ${hasDownload
+            ? `<a href="${escapeHtml(paper.downloadUrl)}" class="white-paper-link" aria-label="Read ${sanitized.title}">${body}</a>`
+            : `<div class="white-paper-link" aria-label="${sanitized.title}">${body}</div>`}
         </article>
       `;
     });

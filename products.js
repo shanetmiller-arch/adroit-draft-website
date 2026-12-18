@@ -2,13 +2,13 @@ const productStubs = [
   {
     id: 'pmris',
     name: 'PMRIS',
-    fullName: 'Emerging Suite of Program Monitoring Information Reporting System',
-    description: 'Program Monitoring Information Reporting System for government program oversight',
+    fullName: 'Planning, Management, Implementation and Reporting Suite',
+    description: 'Keeps program-status evidence connected — planning, reporting, and RMFM authorization in one operating model',
     phase: 'Phase 1',
     status: 'planned',
     maturityLevel: 'early',
     category: 'monitoring',
-    features: ['Real-time reporting', 'Multi-program dashboard', 'Compliance tracking'],
+    features: ['Program status evidence', 'Multi-program dashboard', 'Compliance cadence', 'Native RMFM module'],
     imageUrl: 'assets/images/0_ADROIT_Small.png',
     statusBadge: 'status-planned',
     isFlagship: false
@@ -16,13 +16,13 @@ const productStubs = [
   {
     id: 'rmfm',
     name: 'RMFM',
-    fullName: 'Risk Management Framework Flagship',
-    description: 'Comprehensive risk management solution for government programs — ADROIT flagship product',
+    fullName: 'Risk Management Framework Module',
+    description: 'Keeps authorization evidence — Rapid ATO onboarding, CCI tasking, POA&Ms, and continuous reconciliation',
     phase: 'Phase 1',
     status: 'active',
     maturityLevel: 'developing',
     category: 'risk-management',
-    features: ['Risk assessment', 'Audit trails', 'Compliance reporting', 'Real-time monitoring', 'Automated reporting', 'Operational insights integration'],
+    features: ['Rapid ATO onboarding', 'CCI management', 'Scan analysis & POA&Ms', 'Baseline currency', 'eMASS-ready export', 'Continuous reconciliation'],
     imageUrl: 'assets/images/0_ADROIT__Landscape_Medium.png',
     statusBadge: 'status-active',
     isFlagship: true

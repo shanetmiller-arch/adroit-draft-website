@@ -2,6 +2,12 @@
 // Phase 1: scaffold - basic interactivity foundation
 // Phase 2: core content - extended functionality including white papers
 // Performance: Load scripts after performance monitoring
+// NavigationManager.render(containerSelector, phase) lives in navigation_config.js.
+
+function render(containerSelector, phase = null) {
+  if (typeof window === 'undefined' || !window.NavigationManager) return;
+  return window.NavigationManager.render(containerSelector, phase);
+}
 
 // Initialize performance monitoring
 if (typeof window !== 'undefined') {
@@ -135,10 +141,11 @@ if (pathwaysSection) {
   // Add click handlers for pathway cards to enable future interactivity
   const pathwayCards = pathwaysSection.querySelectorAll('.pathway-card');
   pathwayCards.forEach(card => {
-    card.addEventListener('click', function(e) {
-      // Track pathway engagement for analytics
+    card.addEventListener('click', function() {
+      const pathway = this.getAttribute('data-pathway');
+      console.log('Engagement pathway selected:', pathway);
       if (window.Analytics) {
-        window.Analytics.trackPathwayEngagement(this.getAttribute('data-pathway'));
+        window.Analytics.trackPathwayEngagement(pathway);
       }
     });
   });

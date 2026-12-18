@@ -9,7 +9,7 @@ class TestWebsiteContent:
     @pytest.fixture
     def html_content(self):
         """Load the index.html file."""
-        html_path = os.path.join(os.path.dirname(__file__), '..', '..', 'index.html')
+        html_path = os.path.join(os.path.dirname(__file__), '..', 'index.html')
         with open(html_path, 'r', encoding='utf-8') as f:
             return f.read()
 

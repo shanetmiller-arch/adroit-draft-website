@@ -38,6 +38,14 @@ const NavigationConfig = {
         description: 'Operational validation'
       },
       {
+        id: 'mission',
+        label: 'Mission',
+        href: '#mission',
+        icon: '🎯',
+        phase: '1',
+        description: 'Mission-led Secure by Design'
+      },
+      {
         id: 'workflow',
         label: 'Workflow',
         href: '#workflow',
@@ -52,6 +60,22 @@ const NavigationConfig = {
         icon: '📦',
         phase: '1',
         description: 'Product portfolio'
+      },
+      {
+        id: 'impact',
+        label: 'Impact',
+        href: '#impact',
+        icon: '📈',
+        phase: '1',
+        description: 'How the work changes'
+      },
+      {
+        id: 'engagement-pathways',
+        label: 'Engagement Pathways',
+        href: '#engagement-pathways',
+        icon: '🧭',
+        phase: '1',
+        description: 'Government stakeholder pathways'
       }
     ],
     
@@ -104,12 +128,19 @@ const NavigationManager = {
   render(containerSelector, phase = null, audienceContext = null) {
     const container = document.querySelector(containerSelector);
     if (!container) return;
+
+    // Preserve hand-authored navigation already present in the page markup.
+    if (container.matches('ul.nav-links') && container.children.length > 0) {
+      return;
+    }
     
     const items = phase 
       ? NavigationConfig.getPhaseItems(phase)
       : NavigationConfig.getAllItems();
     
-    let html = '<ul class="nav-links">';
+    let html = '';
+    const wrapInList = !container.matches('ul');
+    if (wrapInList) html += '<ul class="nav-links">';
     
     items.forEach(item => {
       // Skip placeholder items unless explicitly requested
@@ -123,7 +154,7 @@ const NavigationManager = {
       html += `<li><a href="${item.href}" aria-label="${item.label}" class="nav-link" data-phase="${item.phase}">${item.label}</a></li>`;
     });
     
-    html += '</ul>';
+    if (wrapInList) html += '</ul>';
     container.innerHTML = html;
   },
   
@@ -132,10 +163,11 @@ const NavigationManager = {
     const navToggle = document.querySelector('.nav-toggle');
     const navLinks = document.querySelector('.nav-links');
     
-    if (navToggle && navLinks) {
+    if (navToggle && navLinks && !navToggle.dataset.navBound) {
+      navToggle.dataset.navBound = 'true';
       navToggle.addEventListener('click', function() {
         const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-        navToggle.setAttribute('aria-expanded', !isExpanded);
+        navToggle.setAttribute('aria-expanded', String(!isExpanded));
         
         if (!isExpanded) {
           navLinks.classList.add('nav-open');
@@ -153,6 +185,14 @@ const NavigationManager = {
           navLinks.classList.remove('nav-open');
           document.body.style.overflow = '';
         }
+      });
+
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navToggle.setAttribute('aria-expanded', 'false');
+          navLinks.classList.remove('nav-open');
+          document.body.style.overflow = '';
+        });
       });
     }
   },
@@ -192,21 +232,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { NavigationConfig, NavigationManager };
 }
 
-if (typeof document !== 'undefined') {
-  const navToggle = document.querySelector('.nav-toggle');
-  const navLinks = document.querySelector('.nav-links');
-  if (navToggle && navLinks && !navToggle.dataset.navBound) {
-    navToggle.dataset.navBound = 'true';
-    navToggle.addEventListener('click', function () {
-      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!isExpanded));
-      navLinks.classList.toggle('nav-open', !isExpanded);
-    });
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navToggle.setAttribute('aria-expanded', 'false');
-        navLinks.classList.remove('nav-open');
-      });
-    });
-  }
+if (typeof window !== 'undefined') {
+  window.NavigationConfig = NavigationConfig;
+  window.NavigationManager = NavigationManager;
 }
