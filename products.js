@@ -22,7 +22,7 @@ const productStubs = [
     status: 'active',
     maturityLevel: 'developing',
     category: 'risk-management',
-    features: ['Risk assessment', 'Audit trails', 'Compliance reporting', 'Real-time monitoring', 'Automated reporting', 'Operational insights integration'],
+    features: ['Risk assessment', 'Audit trails', 'Compliance reporting', 'Real-time monitoring', 'Automated reporting', 'Operational insights integration', 'Secure reporting workflows'],
     imageUrl: 'assets/images/0_ADROIT__Landscape_Medium.png',
     statusBadge: 'status-active',
     isFlagship: true
@@ -41,8 +41,10 @@ const PRODUCT_SCHEMA = {
 
 // Validate product data against schema - prevents injection of malformed data
 function validateProduct(product) {
-  // Check required fields exist
-  if (!PRODUCT_SCHEMA.required.every(field => product[field] !== undefined)) {
+  if (!product || typeof product !== 'object') return false;
+
+  // Null and undefined both count as missing. Empty strings are allowed.
+  if (!PRODUCT_SCHEMA.required.every((field) => product[field] != null)) {
     return false;
   }
   
@@ -51,8 +53,10 @@ function validateProduct(product) {
     return false;
   }
   
-  // Validate maturity level is one of allowed values (prevents maturity injection attacks)
-  if (!PRODUCT_SCHEMA.allowedMaturityLevels.includes(product.maturityLevel)) {
+  // Validate maturity level when present (prevents maturity injection attacks).
+  // Older records omit the field; a present value must still be one of the allowed levels.
+  if (product.maturityLevel !== undefined &&
+      !PRODUCT_SCHEMA.allowedMaturityLevels.includes(product.maturityLevel)) {
     return false;
   }
   
@@ -76,21 +80,87 @@ function validateProduct(product) {
   return true;
 }
 
+// Escape text for insertion into HTML. Non-strings pass through so missing fields stay missing.
+function escapeHtml(value) {
+  if (typeof value !== 'string') return value;
+  return value.replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;'
+  }[char] || char));
+}
+
+function asText(value) {
+  return value == null ? '' : escapeHtml(String(value));
+}
+
+function resolveContainer(target) {
+  if (!target || typeof document === 'undefined') return null;
+  if (typeof target === 'string') {
+    try {
+      return document.querySelector(target);
+    } catch (error) {
+      return null;
+    }
+  }
+  if (typeof target === 'object' && target.nodeType === 1) return target;
+  return null;
+}
+
 // Sanitize product data before rendering - removes potentially dangerous characters
 function sanitizeProductData(product) {
-  if (!validateProduct(product)) {
-    return null;
-  }
-  
-  // Clone product to avoid mutating original data (immutability)
+  if (!product || typeof product !== 'object') return null;
+
+  // Description may be omitted; validate a probe so a missing description is not fatal.
+  const probe = { ...product };
+  if (probe.description === undefined) probe.description = '';
+  if (!validateProduct(probe)) return null;
+
   return {
     ...product,
-    // Escape HTML in text fields to prevent XSS
-    description: product.description?.replace(/[&<>&quot;'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    name: product.name?.replace(/[&<>&quot;'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    fullName: product.fullName?.replace(/[&<>&quot;'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char),
-    features: product.features.map(f => f.replace(/[&<>&quot;'\'/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[char]) || char))
+    description: escapeHtml(product.description),
+    name: escapeHtml(product.name),
+    fullName: escapeHtml(product.fullName),
+    features: Array.isArray(product.features)
+      ? product.features.map((feature) => escapeHtml(feature))
+      : product.features
   };
+}
+
+function productPageHref(product) {
+  return product && /^[-a-zA-Z0-9]+$/.test(product.id || '') ? `${product.id}.html` : '#';
+}
+
+function renderProductCard(product, flagship) {
+  const imageSrc = product.imageUrl || 'assets/images/0_ADROIT_Small.png';
+  const features = Array.isArray(product.features) ? product.features : [];
+  const cardClass = flagship ? 'portfolio-card portfolio-card--flagship' : 'portfolio-card';
+
+  return `
+    <article class="${cardClass}">
+      <img src="${asText(imageSrc)}" alt="${asText(product.name)}" class="portfolio-image" loading="lazy">
+      <div class="portfolio-content">
+        ${flagship ? '<span class="portfolio-badge portfolio-badge--flagship">Flagship Product</span>' : ''}
+        <span class="portfolio-badge">${asText(product.category)}</span>
+        <p class="portfolio-kicker">${asText(product.name)}</p>
+        <h3 class="portfolio-title">${asText(product.fullName)}</h3>
+        <p class="portfolio-description">${asText(product.description)}</p>
+        <ul class="portfolio-features">
+          ${features.map((feature) => `<li>${asText(feature)}</li>`).join('')}
+        </ul>
+        <div class="portfolio-meta">
+          <span class="status-badge ${asText(product.statusBadge)}">${asText(product.status)}</span>
+          <span class="maturity-indicator ${asText(product.maturityLevel)}">${asText(product.maturityLevel)}</span>
+          ${flagship ? '<span class="flagship-indicator">★</span>' : ''}
+        </div>
+        <a href="${productPageHref(product)}" class="portfolio-link" aria-label="Learn more about ${asText(product.name)}">
+          Learn more &rarr;
+        </a>
+      </div>
+    </article>
+  `;
 }
 
 // Product stub manager for dynamic rendering with security validation
@@ -104,81 +174,32 @@ const ProductManager = {
   },
 
   getFlagship() {
-    // Security: Validate before returning flagship to prevent manipulation
-    const flagship = productStubs.find(p => p.isFlagship);
+    const products = this.getProducts();
+    if (!Array.isArray(products)) return null;
+    const flagship = products.find((product) => product && product.isFlagship);
     return flagship && validateProduct(flagship) ? flagship : null;
   },
 
-  // Secure rendering with validation and sanitization
-  renderProducts(containerSelector) {
-    const container = document.querySelector(containerSelector);
+  // Secure rendering with validation and sanitization.
+  // Accepts a selector or an element, because the boot script passes the container node.
+  renderProducts(containerTarget) {
+    const container = resolveContainer(containerTarget);
     if (!container) return;
 
     const products = this.getProducts();
+    const list = Array.isArray(products) ? products.filter(Boolean) : [];
     let html = '<div class="portfolio-grid">';
 
-    // Security: Validate products array is not empty or tampered
-    if (!Array.isArray(products) || products.length === 0) {
+    if (list.length === 0) {
       console.warn('ProductManager: No valid products to render');
       html += '<p class="no-products">No products available</p>';
     }
 
-    // Highlight flagship product first (single flagship enforced by schema)
-    const flagship = this.getFlagship();
-    if (flagship) {
-      const imageSrc = flagship.imageUrl || 'assets/images/0_ADROIT_Small.png';
-      html += `
-        <article class="portfolio-card portfolio-card--flagship">
-          <a href="#${flagship.id}" class="portfolio-card-link">
-            <img src="${imageSrc}" alt="${flagship.name}" class="portfolio-image" loading="lazy">
-            <div class="portfolio-content">
-              <span class="portfolio-badge portfolio-badge--flagship">Flagship Product</span>
-              <span class="portfolio-badge">${flagship.category}</span>
-              <h3 class="portfolio-title">${flagship.fullName}</h3>
-              <p class="portfolio-description">${flagship.description}</p>
-              <ul class="portfolio-features">
-                ${flagship.features.map(feature => `<li>${feature}</li>`).join('')}
-              </ul>
-              <div class="portfolio-meta">
-                <span class="status-badge ${flagship.statusBadge}">${flagship.status}</span>
-                <span class="maturity-indicator ${flagship.maturityLevel}">${flagship.maturityLevel}</span>
-                <span class="flagship-indicator">★</span>
-              </div>
-              <a href="#${flagship.id}" class="portfolio-link" aria-label={`Learn more about ${flagship.name}`}>
-                Learn more &rarr;
-              </a>
-            </div>
-          </a>
-        </article>
-      `;
-    }
+    const flagship = list.find((product) => product.isFlagship);
+    if (flagship) html += renderProductCard(flagship, true);
 
-    // Render remaining products
-    const regularProducts = products.filter(p => !p.isFlagship);
-    regularProducts.forEach(product => {
-      const imageSrc = product.imageUrl || 'assets/images/0_ADROIT_Small.png';
-      html += `
-        <article class="portfolio-card">
-          <a href="#${product.id}" class="portfolio-card-link">
-            <img src="${imageSrc}" alt="${product.name}" class="portfolio-image" loading="lazy">
-            <div class="portfolio-content">
-              <span class="portfolio-badge">${product.category}</span>
-              <h3 class="portfolio-title">${product.fullName}</h3>
-              <p class="portfolio-description">${product.description}</p>
-              <ul class="portfolio-features">
-                ${product.features.map(feature => `<li>${feature}</li>`).join('')}
-              </ul>
-              <div class="portfolio-meta">
-                <span class="status-badge ${product.statusBadge}">${product.status}</span>
-                <span class="maturity-indicator ${product.maturityLevel}">${product.maturityLevel}</span>
-              </div>
-              <a href="#${product.id}" class="portfolio-link" aria-label={`Learn more about ${product.name}`}>
-                Learn more &rarr;
-              </a>
-            </div>
-          </a>
-        </article>
-      `;
+    list.filter((product) => !product.isFlagship).forEach((product) => {
+      html += renderProductCard(product, false);
     });
 
     html += '</div>';
@@ -186,7 +207,11 @@ const ProductManager = {
   }
 };
 
+if (typeof window !== 'undefined') {
+  window.ProductManager = ProductManager;
+}
+
 // Export for module usage
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { productStubs, ProductManager, validateProduct, sanitizeProductData };
+  module.exports = { productStubs, ProductManager, PRODUCT_SCHEMA, validateProduct, sanitizeProductData };
 }

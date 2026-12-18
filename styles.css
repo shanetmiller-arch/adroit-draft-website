@@ -219,7 +219,8 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  height: var(--nav-height);
+  min-height: var(--nav-height);
+  height: auto;
   /* Performance: will-change for sticky positioning */
   will-change: transform;
   transform: translateZ(0);
@@ -235,8 +236,9 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
   padding: var(--spacing-md) 0;
-  height: 100%;
+  min-height: var(--nav-height);
 }
 
 .logo {
@@ -398,6 +400,11 @@ a:focus-visible {
 }
 
 /* Proof Section */
+.proof-grid, .workflow-grid, .pathways-grid, .contact-grid {
+  min-width: 0;
+  width: 100%;
+}
+
 .proof-grid, .workflow-grid, .pathways-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -419,6 +426,18 @@ a:focus-visible {
   }
 }
 
+.pathway-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--brand-flagship-bg);
+  color: var(--brand-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
 .proof-card h3, .workflow-card h3, .pathway-card h3 {
   margin-top: 0;
   color: var(--brand-primary);
@@ -434,8 +453,10 @@ a:focus-visible {
 /* Products Section */
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: var(--spacing-lg);
+  min-width: 0;
+  width: 100%;
 }
 
 .portfolio-card {
@@ -444,6 +465,8 @@ a:focus-visible {
   border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -453,9 +476,41 @@ a:focus-visible {
   }
 }
 
-.portfolio-card h3 {
+.portfolio-kicker {
+  margin: 0 0 var(--spacing-xs);
+  color: var(--brand-primary);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.portfolio-card h3,
+.portfolio-title {
   margin-top: 0;
   color: var(--brand-primary);
+}
+
+.portfolio-card--flagship {
+  border: 2px solid var(--brand-flagship);
+  background: var(--brand-flagship-bg-light);
+}
+
+.portfolio-badge,
+.portfolio-badge--flagship,
+.status-badge,
+.maturity-indicator {
+  display: inline-block;
+  margin: 0 var(--spacing-xs) var(--spacing-xs) 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.portfolio-badge--flagship {
+  background: var(--brand-flagship);
+  color: #fff;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* White Papers Section */
@@ -492,8 +547,10 @@ a:focus-visible {
 
 .white-papers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: var(--spacing-lg);
+  min-width: 0;
+  width: 100%;
 }
 
 .white-paper-card {
@@ -502,6 +559,8 @@ a:focus-visible {
   border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .white-paper-card a {
@@ -627,19 +686,106 @@ a:focus-visible {
   letter-spacing: 0.05em;
 }
 
-/* Adjust background color to be 20% darker */
+/* 20% darker than the brand surfaces, still one continuous gradient. */
 body {
-  background: #d1d5db;
-  background: linear-gradient(180deg, #d1d5db 0%, #0b1220 50%, #d1d5db 100%) !important;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--brand-bg-alt) 80%, black) 0%,
+      color-mix(in srgb, var(--brand-bg-light) 80%, black) 18%,
+      color-mix(in srgb, var(--brand-bg-light) 80%, black) 82%,
+      color-mix(in srgb, var(--brand-bg-alt) 80%, black) 100%) no-repeat;
   background-attachment: fixed;
   background-size: cover;
 }
 
 @media (prefers-color-scheme: dark) {
   body {
-    background: #0b1220;
-    background: linear-gradient(180deg, #0b1220 0%, #0b1220 50%, #0b1220 100%) no-repeat;
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--brand-bg-dark) 80%, black) 0%,
+        color-mix(in srgb, var(--brand-bg-dark) 80%, black) 50%,
+        color-mix(in srgb, var(--brand-bg-dark) 80%, black) 100%) no-repeat;
     background-attachment: fixed;
     background-size: cover;
+  }
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+.logo img {
+  max-width: none;
+}
+
+.portfolio-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+h1, h2, h3, p, li, a {
+  overflow-wrap: break-word;
+}
+
+.nav-toggle[aria-expanded="true"] svg {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"]::before {
+  content: "\00d7";
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--brand-text-light);
+}
+
+@media (max-width: 860px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--brand-text-light);
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--brand-bg-alt);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-md);
+    z-index: 60;
+  }
+
+  .nav-links.nav-open {
+    display: flex;
+  }
+
+  .hero h1,
+  .white-papers-header h1 {
+    font-size: clamp(1.75rem, 8vw, 3rem);
+  }
+
+  .proof-grid,
+  .workflow-grid,
+  .pathways-grid,
+  .portfolio-grid,
+  .white-papers-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
 }

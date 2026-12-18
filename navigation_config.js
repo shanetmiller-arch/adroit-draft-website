@@ -70,9 +70,19 @@ const NavigationConfig = {
     ]
   },
   
-  // Get items for current phase
+  // Get items for current phase. Callers pass "1" and "2", not the object keys.
   getPhaseItems(phase) {
-    return this.navItems[phase] || [];
+    if (phase == null) return [];
+    const groups = {
+      all: 'phaseAgnostic',
+      '1': 'phase1',
+      phase1: 'phase1',
+      '2': 'phase2',
+      phase2: 'phase2'
+    };
+    const key = Object.prototype.hasOwnProperty.call(groups, phase) ? groups[phase] : phase;
+    const items = this.navItems[key];
+    return Array.isArray(items) ? items : [];
   },
   
   // Get all items in order
@@ -89,7 +99,8 @@ const NavigationConfig = {
     const item = this.navItems.phaseAgnostic.find(i => i.id === id) ||
                 this.navItems.phase1.find(i => i.id === id) ||
                 this.navItems.phase2.find(i => i.id === id);
-    return item && (item.phase === 'all' || item.phase === phase);
+    if (!item) return false;
+    return item.phase === 'all' || item.phase === phase;
   },
   
   // Get available phases
@@ -159,7 +170,7 @@ const NavigationManager = {
   
   // Set active link based on current hash
   setActiveLink() {
-    const navLinks = document.querySelectorAll('.nav-link');
+    const navLinks = document.querySelectorAll('.nav-link, #nav-links a');
     const hash = window.location.hash.slice(1);
     
     navLinks.forEach(link => {
@@ -186,6 +197,11 @@ const NavigationManager = {
     });
   }
 };
+
+if (typeof window !== 'undefined') {
+  window.NavigationConfig = NavigationConfig;
+  window.NavigationManager = NavigationManager;
+}
 
 // Export for module usage
 if (typeof module !== 'undefined' && module.exports) {

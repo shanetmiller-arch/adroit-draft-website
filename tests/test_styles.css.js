@@ -166,9 +166,9 @@ describe('ADROIT Draft Website - RMFM Flagship CSS Styles', () => {
     });
 
     it('should support flagship identification across themes', () => {
-      // Check both light and dark mode have flagship support
+      const extractor = new CSSRuleExtractor(cssContent);
       const hasLightFlagship = extractor.extractBrandFlagshipColor() !== null;
-      const hasDarkFlagship = /@media.*prefers-color-scheme.*--brand-flagship/.test(cssContent);
+      const hasDarkFlagship = /@media[\s\S]*prefers-color-scheme[\s\S]*--brand-flagship/.test(cssContent);
 
       expect(hasLightFlagship).toBe(true);
       expect(hasDarkFlagship).toBe(true);

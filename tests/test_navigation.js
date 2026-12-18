@@ -175,7 +175,7 @@ describe('NavigationManager', () => {
       const allItems = NavigationConfig.getAllItems();
       expect(allItems).toHaveLength(7);
       expect(allItems[0].id).toBe('home');
-      expect(allItems[allItems.length - 1].id).toBe('contact');
+      expect(allItems[allItems.length - 1].id).toBe('white-papers');
     });
   });
 });

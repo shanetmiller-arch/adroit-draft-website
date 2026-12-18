@@ -142,8 +142,9 @@ describe('ADROIT Draft Website - RMFM Flagship Identification', () => {
 
       ProductManager.renderProducts(container);
 
-      const pmrisCard = container.innerHTML.match(/<article class="portfolio-card portfolio-card--flagship">/);
-      expect(pmrisCard).toBe(null);
+      const pmrisCard = container.innerHTML.match(/<article class="portfolio-card">[\s\S]*?PMRIS[\s\S]*?<\/article>/);
+      expect(pmrisCard).not.toBeNull();
+      expect(pmrisCard[0]).not.toContain('portfolio-card--flagship');
     });
 
     it('should render maturity indicator for RMFM product', () => {

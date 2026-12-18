@@ -53,7 +53,7 @@ const Performance = {
 
   // Setup paint timing observation
   _setupPaintTiming() {
-    if (window PerformanceObserver) {
+    if ('PerformanceObserver' in window) {
       const observer = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         entries.forEach((entry) => {
@@ -73,7 +73,7 @@ const Performance = {
 
   // Setup LCP (Largest Contentful Paint) monitoring
   _setupLCPSampling() {
-    if (window PerformanceObserver) {
+    if ('PerformanceObserver' in window) {
       const observer = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         entries.forEach((entry) => {
@@ -123,7 +123,7 @@ const Performance = {
 
   // Setup Cumulative Layout Shift monitoring
   _setupCLS() {
-    if (window PerformanceObserver) {
+    if ('PerformanceObserver' in window) {
       const observer = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         entries.forEach((entry) => {
@@ -343,6 +343,10 @@ const Performance = {
     };
   }
 };
+
+if (typeof window !== 'undefined') {
+  window.Performance = Performance;
+}
 
 // Export for module usage
 if (typeof module !== 'undefined' && module.exports) {

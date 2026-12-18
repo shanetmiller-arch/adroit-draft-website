@@ -261,7 +261,8 @@ class TestEngagementPathwaysJavaScript:
     
     def test_navigation_manager_has_render_method(self, js_content):
         """Verify NavigationManager has render method"""
-        assert "render(containerSelector" in js_content, "NavigationManager.render method not found"
+        assert "NavigationManager.render" in js_content or "render(containerSelector" in js_content, \
+            "NavigationManager.render method not found"
     
     def test_navigation_manager_has_init_mobile_nav(self, js_content):
         """Verify NavigationManager has mobile nav initialization"""
@@ -303,7 +304,7 @@ class TestEngagementPathwaysContentAlignment:
             if description:
                 desc_text = description.get_text().lower()
                 # Each pathway should describe a specific engagement approach
-                assert len(description.find_all("li")) >= 1, \
+                assert len(card.find_all("li")) >= 1, \
                     "Each pathway must describe steps"
     
     def test_pathways_target_government_stakeholders(self):

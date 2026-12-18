@@ -1,6 +1,8 @@
 // Unit tests for NavigationConfig static methods
 // Verifies the configuration structure and helper methods
 
+const { NavigationConfig } = require('../navigation_config.js');
+
 describe('NavigationConfig helper methods', () => {
   describe('isInPhase()', () => {
     it('should find phaseAgnostic item', () => {
@@ -127,8 +129,8 @@ describe('NavigationConfig helper methods', () => {
     it('should preserve item properties', () => {
       const allItems = NavigationConfig.getAllItems();
       expect(allItems[0]).toHaveProperty('href');
-      expect(allItems[0]).toHaveProperty('aria-label');
-      expect(allItems[0]).toHaveProperty('data-phase');
+      expect(allItems[0]).toHaveProperty('label');
+      expect(allItems[0]).toHaveProperty('phase');
     });
   });
 });

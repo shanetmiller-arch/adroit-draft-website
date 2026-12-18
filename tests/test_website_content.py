@@ -9,7 +9,7 @@ class TestWebsiteContent:
     @pytest.fixture
     def html_content(self):
         """Load the index.html file."""
-        html_path = os.path.join(os.path.dirname(__file__), '..', '..', 'index.html')
+        html_path = os.path.join(os.path.dirname(__file__), '..', 'index.html')
         with open(html_path, 'r', encoding='utf-8') as f:
             return f.read()
 
@@ -77,7 +77,7 @@ class TestWebsiteContent:
 
     def test_hero_section_contains_required_content(self, html_content):
         """Verify hero section contains ADROIT Innovation House branding."""
-        assert 'ADROIT Innovation House' in html_content, "Missing hero section title"
+        assert 'ADROIT Cyber and Software Corporation' in html_content, "Missing hero section title"
         assert '<h1' in html_content, "Missing h1 heading element"
 
     def test_about_section_contains_methodology(self, html_content):
